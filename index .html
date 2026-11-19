@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Question 3: Browser Metadata Configuration -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="University Student Activity Management Portal for exploring campus clubs, viewing upcoming events, and registering for student activities.">
+    <meta name="author" content="Student Developer">
+    <title>University Student Activity Management Portal</title>
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --primary-color: #004085;
+            --border-color: #595959;
+            --surface-color: #f4f6f9;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 8px 16px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* High-visibility keyboard focus indicator */
+        *:focus-visible {
+            outline: 3px solid #d9534f;
+            outline-offset: 2px;
+        }
+
+        header,
+        footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .layout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        article,
+        aside,
+        .form-container {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .inline-label {
+            display: inline-block;
+            font-weight: normal;
+            margin-left: 0.4rem;
+            margin-right: 1rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        fieldset {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        legend {
+            font-weight: 600;
+            padding: 0 0.5rem;
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Keyboard Accessibility: Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Question 1: Semantic Header & Navigation -->
+    <header>
+        <h1>University Student Activity Management Portal</h1>
+        <nav aria-label="Primary Portal Navigation">
+            <ul>
+                <li><a href="#upcoming-events">Upcoming Events</a></li>
+                <li><a href="#campus-activities">University Activities</a></li>
+                <li><a href="#registration-section">Event Registration</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="layout-container">
+        <!-- Question 1: Main Landmark -->
+        <main id="main-content">
+
+            <!-- Section 1: Upcoming Events -->
+            <section id="upcoming-events" aria-labelledby="events-heading">
+                <h2 id="events-heading">Upcoming Campus Events</h2>
+
+                <article>
+                    <h3>Annual Hackathon & Coding Sprint</h3>
+                    <p><strong>Date:</strong> <time datetime="2026-12-05">December 5, 2026</time></p>
+                    <p><strong>Venue:</strong> Central Auditorium</p>
+                    <p>Collaborate in teams to build accessible software solutions within 24 hours.</p>
+                </article>
+
+                <article>
+                    <h3>Robotics & IoT Exhibition</h3>
+                    <p><strong>Date:</strong> <time datetime="2026-12-12">December 12, 2026</time></p>
+                    <p><strong>Venue:</strong> Innovation Lab Block B</p>
+                    <p>Showcase embedded systems, microcontrollers, and automated hardware prototypes.</p>
+                </article>
+            </section>
+
+            <!-- Section 2: University Activities -->
+            <section id="campus-activities" aria-labelledby="activities-heading">
+                <h2 id="activities-heading">Explore University Activity Clubs</h2>
+                <article>
+                    <h3>Competitive Programming & Algorithmic Society</h3>
+                    <p>Weekly problem-solving sessions, mock coding contests, and peer code reviews.</p>
+                </article>
+                <article>
+                    <h3>University Sports & Athletics Guild</h3>
+                    <p>Inter-departmental football tournaments, volleyball leagues, and fitness workshops.</p>
+                </article>
+            </section>
+
+            <!-- Question 2: Accessible Student Registration Form -->
+            <section id="registration-section" aria-labelledby="form-heading" class="form-container">
+                <h2 id="form-heading">Student Event Registration Form</h2>
+                <form action="#" method="post">
+
+                    <!-- Text Fields -->
+                    <div class="form-group">
+                        <label for="student-name">Full Name (Required)</label>
+                        <input type="text" id="student-name" name="studentName" autocomplete="name" required
+                            aria-required="true" placeholder="e.g., Aarav Sharma">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-id">University Registration ID (Required)</label>
+                        <input type="text" id="student-id" name="studentId" required aria-required="true"
+                            placeholder="e.g., 2600040100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-email">University Email Address (Required)</label>
+                        <input type="email" id="student-email" name="studentEmail" autocomplete="email" required
+                            aria-required="true" placeholder="student@university.edu">
+                    </div>
+
+                    <!-- Dropdown -->
+                    <div class="form-group">
+                        <label for="event-select">Select Event (Required)</label>
+                        <select id="event-select" name="selectedEvent" required aria-required="true">
+                            <option value="">-- Please choose an event --</option>
+                            <option value="hackathon">Annual Hackathon & Coding Sprint</option>
+                            <option value="robotics">Robotics & IoT Exhibition</option>
+                            <option value="sports-meet">Inter-University Sports Meet</option>
+                        </select>
+                    </div>
+
+                    <!-- Radio Buttons grouped in Fieldset -->
+                    <fieldset>
+                        <legend>Year of Study (Required)</legend>
+                        <div>
+                            <input type="radio" id="year-1" name="studyYear" value="1" required>
+                            <label for="year-1" class="inline-label">First Year</label>
+
+                            <input type="radio" id="year-2" name="studyYear" value="2">
+                            <label for="year-2" class="inline-label">Second Year</label>
+
+                            <input type="radio" id="year-3" name="studyYear" value="3">
+                            <label for="year-3" class="inline-label">Third Year</label>
+
+                            <input type="radio" id="year-4" name="studyYear" value="4">
+                            <label for="year-4" class="inline-label">Fourth Year</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Checkboxes grouped in Fieldset -->
+                    <fieldset>
+                        <legend>Activity Interests & Dietary/Access Preferences</legend>
+                        <div>
+                            <input type="checkbox" id="interest-tech" name="interests" value="technical">
+                            <label for="interest-tech" class="inline-label">Technical Workshops</label>
+
+                            <input type="checkbox" id="interest-cultural" name="interests" value="cultural">
+                            <label for="interest-cultural" class="inline-label">Cultural Events</label>
+
+                            <input type="checkbox" id="interest-sports" name="interests" value="sports">
+                            <label for="interest-sports" class="inline-label">Sports & eSports</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Textarea -->
+                    <div class="form-group">
+                        <label for="accommodations">Special Accommodations or Prior Experience</label>
+                        <textarea id="accommodations" name="accommodations" rows="4"
+                            placeholder="Mention any accessibility requirements or team details..."></textarea>
+                    </div>
+
+                    <button type="submit">Register for Event</button>
+                </form>
+            </section>
+
+        </main>
+
+        <!-- Question 1: Semantic Aside Landmark -->
+        <aside aria-labelledby="announcements-heading">
+            <h2 id="announcements-heading">Quick Announcements</h2>
+            <ul>
+                <li>Registration for the December Hackathon closes on November 30.</li>
+                <li>Students earn 2 activity credits per completed workshop.</li>
+                <li>Contact the Student Affairs Office in Room 104 for certificate verification.</li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- Question 1: Semantic Footer Landmark -->
+    <footer>
+        <p>&copy; 2026 University Student Activity Cell. All rights reserved.</p>
+        <p>Questions? Email <a href="mailto:activities@university.edu">activities@university.edu</a></p>
+    </footer>
+
+</body>
+
+</html>
