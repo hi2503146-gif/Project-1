@@ -1,0 +1,302 @@
+/* 1. Reusable Design Tokens (Light Theme Default) */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-color: #f4f6f9;
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --urgent-bg: #fef2f2;
+    --urgent-border: #ef4444;
+    --urgent-text: #b91c1c;
+
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1.25rem;
+    --spacing-lg: 2rem;
+
+    --radius: 12px;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.12);
+    --transition-speed: 0.3s;
+}
+
+/* 2. Dark Theme Overrides */
+[data-theme="dark"] {
+    --primary-color: #3b82f6;
+    --primary-hover: #60a5fa;
+    --bg-color: #0f172a;
+    --nav-bg: #1e293b;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --urgent-bg: #2a1619;
+    --urgent-border: #f87171;
+    --urgent-text: #fca5a5;
+
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed) ease,
+        color var(--transition-speed) ease;
+}
+
+/* Header & Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed) ease,
+        border-color var(--transition-speed) ease;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+.brand h1 {
+    font-size: 1.25rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-color);
+}
+
+.btn-toggle {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease,
+        color var(--transition-speed) ease,
+        border-color var(--transition-speed) ease;
+}
+
+.btn-toggle:hover {
+    border-color: var(--primary-color);
+}
+
+/* Main Dashboard Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+.dashboard-header {
+    margin-bottom: var(--spacing-lg);
+}
+
+.dashboard-header p {
+    color: var(--text-muted);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* 3. Container Query Setup */
+.card-wrapper {
+    container-type: inline-size;
+    container-name: dashboard-card;
+}
+
+/* Card Styling & GPU-Accelerated Entrance Animation */
+.card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: cardFadeIn 0.5s ease forwards;
+    transition: transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color var(--transition-speed) ease,
+        border-color var(--transition-speed) ease;
+}
+
+/* Staggered card entrance */
+.card-wrapper:nth-child(1) .card {
+    animation-delay: 0.05s;
+}
+
+.card-wrapper:nth-child(2) .card {
+    animation-delay: 0.12s;
+}
+
+.card-wrapper:nth-child(3) .card {
+    animation-delay: 0.19s;
+}
+
+.card-wrapper:nth-child(4) .card {
+    animation-delay: 0.26s;
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* 4. Modern :has() Selector — Highlights any card containing an .urgent badge */
+.card:has(.urgent) {
+    background-color: var(--urgent-bg);
+    border: 2px solid var(--urgent-border);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+}
+
+.tag.urgent {
+    background-color: var(--urgent-border);
+    color: #ffffff;
+    border-color: var(--urgent-border);
+}
+
+.item-list {
+    list-style: none;
+    margin-bottom: var(--spacing-md);
+}
+
+.item-list li {
+    padding: 0.4rem 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.item-list li:last-child {
+    border-bottom: none;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-action:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.01);
+}
+
+/* 5. Container Query — Adapts layout when card width exceeds 440px */
+@container dashboard-card (min-width: 440px) {
+    .card-body {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--spacing-md);
+    }
+
+    .item-list {
+        margin-bottom: 0;
+        flex: 1;
+    }
+
+    .btn-action {
+        width: auto;
+        white-space: nowrap;
+    }
+}
+
+/* 6. Accessibility: Disable motion for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card {
+        opacity: 1;
+        transform: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}

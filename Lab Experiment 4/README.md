@@ -1,0 +1,6 @@
+## Performance & Accessibility Optimization Note
+
+* **CSS Custom Properties (`:root` & `[data-theme="dark"]`):** Switching themes updates only the CSS variable values on the root element instead of loading duplicate stylesheets or recalculating complex selectors, minimizing style recalculation overhead.
+* **GPU-Accelerated Animations (`transform` & `opacity`):** Card entrance and hover animations exclusively animate `transform` and `opacity`. Both properties are handled directly by the browser's compositor thread without triggering expensive layout reflows or repaints.
+* **Container Queries (`@container`):** Component-level responsiveness adapts card layouts natively in CSS based on container width, avoiding JavaScript resize event listeners and keeping the main thread free.
+* **Reduced Motion Support (`@media (prefers-reduced-motion: reduce)`):** Respects operating-system accessibility preferences by disabling entrance keyframes, hover lifts, and transition delays for motion-sensitive users.

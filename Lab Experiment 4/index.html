@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Campus Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="logo-dot"></span>
+            <h1>KL University</h1>
+        </div>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#events">Events</a>
+            <a href="#clubs">Clubs</a>
+            <a href="#services">Services</a>
+        </nav>
+        <button id="theme-toggle" class="btn-toggle" aria-label="Toggle Dark Mode">
+            Dark Mode
+        </button>
+    </header>
+
+    <main class="container" id="home">
+        <section class="dashboard-header">
+            <h2>Smart Campus Dashboard</h2>
+            <p>Live updates on campus events, student clubs, notices, and services.</p>
+        </section>
+
+        <section class="dashboard-grid">
+            <!-- Card 1: Campus Events -->
+            <div class="card-wrapper" id="events">
+                <article class="card">
+                    <div class="card-header">
+                        <h3>Campus Events</h3>
+                        <span class="tag">Upcoming</span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="item-list">
+                            <li><strong>TechFest 2026:</strong> Dec 15, Main Auditorium</li>
+                            <li><strong>IoT & Embedded Workshop:</strong> Dec 18, Lab Block C</li>
+                            <li><strong>Annual Sports Meet:</strong> Dec 22, Stadium Ground</li>
+                        </ul>
+                        <button class="btn-action">View Schedule</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 2: Student Clubs -->
+            <div class="card-wrapper" id="clubs">
+                <article class="card">
+                    <div class="card-header">
+                        <h3>Student Clubs</h3>
+                        <span class="tag">Active</span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="item-list">
+                            <li><strong>Coding & Competitive Club:</strong> Weekly contest Friday</li>
+                            <li><strong>Robotics & Hardware Society:</strong> ESP32 build session</li>
+                            <li><strong>Clean & Green Initiative:</strong> Campus sustainability drive</li>
+                        </ul>
+                        <button class="btn-action">Explore Clubs</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 3: Announcements (Contains .urgent badge for :has() demo) -->
+            <div class="card-wrapper" id="announcements">
+                <article class="card">
+                    <div class="card-header">
+                        <h3>Announcements</h3>
+                        <span class="tag urgent">Urgent</span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="item-list">
+                            <li><strong>Semester Exam Registration:</strong> Closes tomorrow at 5:00 PM</li>
+                            <li><strong>Library Hours Extended:</strong> Open until midnight during finals</li>
+                            <li><strong>Hostel Wi-Fi Maintenance:</strong> Sunday 2:00 AM – 4:00 AM</li>
+                        </ul>
+                        <button class="btn-action">Read All Notices</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 4: Campus Services -->
+            <div class="card-wrapper" id="services">
+                <article class="card">
+                    <div class="card-header">
+                        <h3>Campus Services</h3>
+                        <span class="tag">24/7 Portal</span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="item-list">
+                            <li><strong>ERP & Attendance Portal:</strong> Check lecture & lab records</li>
+                            <li><strong>Campus Shuttle Tracker:</strong> Live bus routes & timings</li>
+                            <li><strong>IT & Hostel Helpdesk:</strong> Submit maintenance tickets</li>
+                        </ul>
+                        <button class="btn-action">Access Services</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
